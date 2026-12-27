@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>OpenCourse Player</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--surface:#151d28;--panel:#1d2836;--line:#2d3948;--ink:#f0f4f9;--muted:#a0aec0;--accent:#65d7bf;--accentText:#0b302b;--selected:#223d3a;--danger:#ffb9a7;--stage:#080d14;--radius:12px;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f7f8;--surface:#fff;--panel:#eaf0f2;--line:#d2dce1;--ink:#22313d;--muted:#566773;--accent:#167d6b;--accentText:#fff;--selected:#d8eee8;--danger:#9d3421;--stage:#111820}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-size:14px}button,input,select{font:inherit}button{cursor:pointer;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 13px;line-height:1.2;font-weight:600}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{cursor:default;opacity:.45}button.primary{background:var(--accent);color:var(--accentText);border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input:not([type=checkbox]),select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}a{color:var(--accent)}.muted{color:var(--muted)}.hidden,[hidden]{display:none!important}
+.shell{min-height:100dvh;display:grid;grid-template-rows:auto 1fr}.header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--surface)}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:17px;letter-spacing:-.4px;white-space:nowrap}.brand-icon{height:33px;width:33px;background:var(--accent);color:var(--accentText);border-radius:10px;display:grid;place-items:center;font-size:18px}.header-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.layout{display:grid;grid-template-columns:338px minmax(0,1fr);min-height:0;height:calc(100dvh - 63px)}.sidebar{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}.course-info{padding:22px 18px 18px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--muted);font-size:11px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase}.course-title{font-size:22px;line-height:1.25;margin:8px 0 6px;overflow-wrap:anywhere;letter-spacing:-.5px}.progress-line{display:flex;align-items:center;justify-content:space-between;margin:19px 0 7px;font-size:12px;color:var(--muted)}#percent{font-size:14px;font-weight:700;color:var(--accent)}.track{display:block;width:100%;height:7px;border-radius:10px;overflow:hidden;background:var(--line)}.track>span{display:block;width:0;height:100%;background:var(--accent);transition:width .2s}.filter-bar{display:flex;gap:8px;padding:14px 14px 10px}.filter-bar input{width:100%}.filter-bar select{width:108px;padding:8px 6px;font-size:12px}.sections{overflow:auto;flex:1;padding:0 10px 20px;scrollbar-width:thin;min-height:0}.chapter{margin:3px 0 6px}.chapter summary{cursor:pointer;padding:11px 8px;font-weight:650;list-style:none;display:flex;align-items:center;gap:8px;min-width:0}.chapter summary::-webkit-details-marker{display:none}.chapter summary::before{content:'›';font-size:20px;color:var(--muted);line-height:1}.chapter[open] summary::before{transform:rotate(90deg)}.chapter-name{flex:1;overflow-wrap:anywhere}.chapter-count{color:var(--muted);font-size:11px;white-space:nowrap}.lesson{display:flex;align-items:center;width:100%;gap:10px;text-align:left;background:transparent;border:1px solid transparent;padding:10px 8px;margin:2px 0;font-weight:500}.lesson.active{background:var(--selected);border-color:var(--accent)}.lesson-text{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}.kind{display:block;margin-top:4px;color:var(--muted);font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:.7px}.lesson-symbol{color:var(--muted);font-size:14px;width:20px;text-align:center;flex-shrink:0}.lesson-symbol.done{color:var(--accent);font-weight:800}.sidebar-note{padding:10px 17px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.main{min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:26px 32px;gap:20px}.workspace-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.workspace-heading h1{font-size:clamp(20px,3vw,30px);margin:5px 0 0;line-height:1.2;letter-spacing:-.8px;overflow-wrap:anywhere}.status-chip{color:var(--accent);white-space:nowrap;font-weight:600}.stage{background:var(--stage);border:1px solid var(--line);border-radius:var(--radius);min-height:260px;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.stage video,.stage iframe{border:0;width:100%;height:100%;min-height:260px;object-fit:contain;display:block;position:absolute;inset:0}.stage iframe{background:white}.welcome{max-width:500px;text-align:center;padding:38px 24px;color:#eaf3f7}.play-icon{width:68px;height:68px;display:grid;place-items:center;background:#203a3c;color:#77e1cb;border-radius:20px;margin:0 auto 20px;font-size:27px}.welcome h2{font-size:26px;letter-spacing:-.5px;margin:0 0 12px}.welcome p{font-size:14px;color:#a5b5c6;line-height:1.6;margin:0 0 22px}.welcome small{display:block;margin-top:18px;color:#a5b5c6}.lesson-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.control-group{display:flex;gap:8px;flex-wrap:wrap}.complete[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}.notice{border:1px solid var(--line);border-radius:8px;padding:10px 13px;color:var(--muted);line-height:1.45}.notice.error{color:var(--danger)}.file-path{font-size:12px;overflow-wrap:anywhere;line-height:1.5}.dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);width:min(490px,calc(100% - 28px));padding:23px;max-height:90dvh;overflow:auto}.dialog::backdrop{background:rgba(0,0,0,.65)}.dialog h2{margin:0 0 16px;font-size:22px}.settings-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.settings-row label{font-weight:600}.settings-row small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}.settings-row input[type=number]{width:84px}.settings-row input[type=text]{width:150px}.settings-actions{margin-top:20px;display:flex;justify-content:flex-end;gap:8px}.data-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.dialog h3{margin:20px 0 6px;font-size:15px}.danger{color:var(--danger)}
+@media(max-width:800px){.header{padding:11px 13px;align-items:flex-start}.brand{font-size:15px}.brand-icon{width:29px;height:29px}.header-actions button{padding:8px 9px;font-size:12px}.layout{display:flex;flex-direction:column;height:auto}.main{order:-1;padding:18px 14px;gap:12px;overflow:visible}.stage{min-height:220px;aspect-ratio:16/9;flex:none}.stage video,.stage iframe{min-height:0}.sidebar{border-right:0;border-top:1px solid var(--line);max-height:65dvh}.course-info{padding:16px}.course-title{font-size:18px}.progress-line{margin-top:10px}.workspace-heading{align-items:flex-start}.status-chip{font-size:11px}.welcome h2{font-size:19px}.welcome{padding:16px}.welcome .play-icon{display:none}.welcome p{font-size:12px;margin-bottom:12px}.welcome small{display:none}.lesson-controls button{font-size:12px}.header-actions{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="header">
+  <div class="brand"><span class="brand-icon" aria-hidden="true">▷</span>OpenCourse Player</div>
+  <div class="header-actions">
+    <button id="openFiles">Open files</button><button id="openFolder" class="primary">Open folder</button><button id="settings">Settings</button>
+  </div>
+</header>
+<div class="layout">
+<aside class="sidebar" aria-label="Course library">
+  <div class="course-info">
+    <div class="eyebrow">Your learning library</div>
+    <h2 class="course-title" id="courseTitle">No course selected</h2>
+    <div class="muted" id="courseMeta">Select a folder to begin.</div>
+    <div class="progress-line"><span id="progressLabel">0 of 0 completed</span><span id="percent">0%</span></div>
+    <div class="track" id="track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressFill"></span></div>
+  </div>
+  <div class="filter-bar"><input id="search" type="search" placeholder="Search lessons" aria-label="Search lessons" disabled><select id="filter" aria-label="Filter completion" disabled><option value="all">All lessons</option><option value="pending">Pending</option><option value="completed">Completed</option></select></div>
+  <div class="sections" id="sections"><p class="muted" style="padding:12px">Your chapters and lessons will appear here.</p></div>
+  <div class="sidebar-note">Local files only · No uploads</div>
+</aside>
+<main class="main">
+  <div class="workspace-heading"><div><div class="eyebrow" id="chapterLabel">Offline learning</div><h1 id="lessonTitle">Ready when you are</h1></div><div class="status-chip" id="lessonStatus" aria-live="polite"></div></div>
+  <div id="stage" class="stage">
+    <div class="welcome"><div class="play-icon" aria-hidden="true">▷</div><h2>Make your own course.</h2><p>Choose a folder of lectures and notes. Subfolders become chapters, and your progress stays on this device.</p><button class="primary" id="welcomeFolder">Choose course folder</button><small>Works offline, without an account or installation.</small></div>
+  </div>
+  <div class="lesson-controls" id="lessonControls" hidden><div class="control-group"><button id="previous">← Previous</button><button id="next">Next →</button><button id="openItem" hidden>Open file</button></div><button id="markComplete" class="complete" aria-pressed="false">Mark complete</button></div>
+  <div id="filePath" class="muted file-path" hidden></div>
+  <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+</main>
+</div></div>
+<input type="file" id="folderInput" webkitdirectory multiple hidden>
+<input type="file" id="filesInput" accept="video/*,.mp4,.m4v,.webm,.ogv,.mov,.mkv,.avi,.pdf" multiple hidden>
+<dialog class="dialog" id="settingsDialog"><input type="file" id="backupInput" accept=".json,application/json" hidden><h2>Player settings</h2>
+  <div class="settings-row"><div><label for="titleInput">Course title</label><small>Customize the name of the selected library.</small></div><input id="titleInput" type="text" maxlength="120" disabled></div>
+  <div class="settings-row"><div><label for="threshold">Complete before end (seconds)</label><small>0 marks a video complete only when it ends.</small></div><input id="threshold" type="number" min="0" max="300" step="1"></div>
+  <div class="settings-row"><label for="autoNext">Auto-play next video</label><input id="autoNext" type="checkbox"></div>
+  <div class="settings-row"><label for="resume">Resume playback position</label><input id="resume" type="checkbox"></div>
+  <div class="settings-row"><label for="speed">Default playback speed</label><select id="speed"><option value="0.75">0.75×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option></select></div>
+  <div class="settings-row"><label for="theme">Appearance</label><select id="theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">System</option></select></div>
+  <h3>Course progress</h3><div class="muted" style="font-size:12px;line-height:1.5">Save a backup to transfer progress between browsers or devices. Import after selecting the same course.</div>
+  <div class="data-actions"><button id="exportBackup" disabled>Export JSON</button><button id="importBackup" disabled>Import JSON</button><button id="resetProgress" class="danger" disabled>Reset progress</button></div>
+  <div class="settings-actions"><button class="primary" id="closeSettings">Done</button></div>
+</dialog>
+<script id="core">
+"use strict";
+const Core = (() => {
+  const videoExt = new Set(["mp4","m4v","webm","ogv","mov","mkv","avi"]);
+  const collator = new Intl.Collator(undefined,{numeric:true,sensitivity:"base"});
+  const defaults = Object.freeze({threshold:10,autoNext:false,resume:true,speed:1,theme:"dark"});
+  const dict = () => Object.create(null);
+  const isRecord = x => x !== null && typeof x === "object" && !Array.isArray(x);
+  const ext = n => n.split(".").pop().toLowerCase();
+  function cleanSettings(x) {
+    x = isRecord(x)?x:{};
+    return {threshold:Number.isInteger(x.threshold)&&x.threshold>=0&&x.threshold<=300?x.threshold:defaults.threshold,
+      autoNext:typeof x.autoNext==="boolean"?x.autoNext:defaults.autoNext,
+      resume:typeof x.resume==="boolean"?x.resume:defaults.resume,
+      speed:[.75,1,1.25,1.5,1.75,2].includes(x.speed)?x.speed:1,
+      theme:["dark","light","system"].includes(x.theme)?x.theme:"dark"};
+  }
+  function fileKind(file) { const e=ext(file.name); return e==="pdf"?"pdf":videoExt.has(e)||file.type?.startsWith("video/")?"video":null; }
+  function buildCourse(files, mode="folder") {
+    const input = Array.from(files), folder = mode==="folder" ? (input.find(f=>f.webkitRelativePath)?.webkitRelativePath.split("/")[0] || "Local course") : "Selected files";
+    const lessons=[], seen=new Set();
+    for (const file of input) {
+      const kind=fileKind(file);if(!kind)continue;
+      const relative = mode==="folder" && file.webkitRelativePath ? file.webkitRelativePath.split("/").slice(1).join("/") : file.name;
+      if(!relative||seen.has(relative))continue;seen.add(relative);
+      const parts=relative.split("/"), filename=parts.pop(), section=parts.join(" / ")||"General";
+      lessons.push({id:relative,section,title:filename.replace(/\.[^.]+$/,""),kind,file});
+    }
+    lessons.sort((a,b)=>collator.compare(a.section,b.section)||collator.compare(a.id,b.id));
+    const sections=new Map();
+    for(const lesson of lessons){if(!sections.has(lesson.section))sections.set(lesson.section,[]);sections.get(lesson.section).push(lesson);}
+    const key=mode==="folder"?"folder:"+folder:"files:"+JSON.stringify(lessons.map(l=>l.id));
+    return {name:folder,key,lessons,sections,skipped:input.length-lessons.length};
+  }
+  function cleanProgress(x, validIds) {
+    x=isRecord(x)?x:{};const completed=dict(),positions=dict();
+    for(const id of validIds){
+      if(isRecord(x.completed)&&Object.hasOwn(x.completed,id)&&x.completed[id]===true)completed[id]=true;
+      if(isRecord(x.positions)&&Object.hasOwn(x.positions,id)&&Number.isFinite(x.positions[id])&&x.positions[id]>=0)positions[id]=x.positions[id];
+    }
+    return {completed,positions,last:validIds.has(x.last)?x.last:null,title:typeof x.title==="string"?x.title.trim().slice(0,120):""};
+  }
+  function qualifies(duration,time,threshold) {
+    return threshold>0&&Number.isFinite(duration)&&duration>0&&Number.isFinite(time)&&time>0&&time<=duration&&duration-time<=threshold;
+  }
+  function stats(lessons,state) { const total=lessons.length,done=lessons.reduce((n,l)=>n+(state.completed[l.id]===true?1:0),0);return {total,done,percent:total?Math.round(done/total*100):0}; }
+  function backup(course,state){return {app:"OpenCourse Player",version:1,courseKey:course.key,courseName:state.title||course.name,progress:state};}
+  function readBackup(x,course){if(!isRecord(x)||x.app!=="OpenCourse Player"||x.version!==1||x.courseKey!==course.key||!isRecord(x.progress))throw new Error("This is not a matching OpenCourse Player backup.");return cleanProgress(x.progress,new Set(course.lessons.map(l=>l.id)));}
+  return {defaults,cleanSettings,fileKind,buildCourse,cleanProgress,qualifies,stats,backup,readBackup};
+})();
+</script>
+<script>
+"use strict";
+(() => {
+  const $=id=>document.getElementById(id), prefix="open-course-player:v1:";
+  let course=null,state=null,active=-1,video=null,objectUrl=null,storageFailed=false;
+  let prefs=Core.cleanSettings(read("settings")),lastWrite=0;
+  const expanded=new Set(),systemTheme=matchMedia("(prefers-color-scheme: light)");
+  function read(k){try{return JSON.parse(localStorage.getItem(prefix+k)||"null");}catch{storageFailed=true;return null;}}
+  function write(k,v){try{localStorage.setItem(prefix+k,JSON.stringify(v));return true;}catch{storageFailed=true;showNotice("Browser storage is unavailable. Export a progress backup before closing this page.",true);return false;}}
+  function showNotice(message,error=false){$("notice").textContent=message;$("notice").classList.toggle("error",error);$("notice").hidden=!message;}
+  function clearNotice(){showNotice(storageFailed?"Browser storage is unavailable. Export a progress backup before closing this page.":"",storageFailed);}
+  function save(){if(course&&state)write("progress:"+course.key,state);}
+  function applyTheme(){document.documentElement.dataset.theme=prefs.theme==="system"?(systemTheme.matches?"light":"dark"):prefs.theme;}
+  function make(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+  function current(){return course?.lessons[active];}
+  function capture(){const l=current();if(video&&l&&Number.isFinite(video.duration)&&Number.isFinite(video.currentTime)&&!video.ended){state.positions[l.id]=video.currentTime;}}
+  function flush(){capture();save();}
+  function unload(){if(video){video.pause();video=null;}if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}}
+  function setComplete(id,done){if(!state||(state.completed[id]===true)===done)return;if(done)state.completed[id]=true;else delete state.completed[id];save();refresh();}
+  function refresh(){
+    if(!course)return;const sc=Core.stats(course.lessons,state);
+    $("courseTitle").textContent=state.title||course.name;
+    $("courseMeta").textContent=course.sections.size+" chapters · "+sc.total+" lessons";
+    $("progressLabel").textContent=sc.done+" of "+sc.total+" completed";$("percent").textContent=sc.percent+"%";$("track").setAttribute("aria-valuenow",sc.percent);$("progressFill").style.width=sc.percent+"%";
+    const l=current(),done=!!l&&state.completed[l.id]===true;
+    $("lessonStatus").textContent=l?(done?"✓ Completed":"Not completed"):"";
+    $("markComplete").setAttribute("aria-pressed",String(done));$("markComplete").textContent=done?"✓ Completed (undo)":"Mark complete";
+    renderSections();
+  }
+  function renderSections(){
+    const host=$("sections"),scroll=host.scrollTop,focused=document.activeElement?.dataset?.lessonId,query=$("search").value.trim().toLocaleLowerCase(),filter=$("filter").value;host.replaceChildren();let visible=0;
+    for(const [name,all] of course.sections){
+      const lessons=all.filter(l=>(!query||(l.title+" "+l.id+" "+name).toLocaleLowerCase().includes(query))&&(filter==="all"||(filter==="completed"?(state.completed[l.id]===true):(state.completed[l.id]!==true))));
+      if(!lessons.length)continue;visible+=lessons.length;
+      const details=make("details","chapter");details.open=!!query||filter!=="all"||expanded.has(name);
+      const summary=make("summary"),label=make("span","chapter-name",name),count=make("span","chapter-count",Core.stats(all,state).done+"/"+all.length);summary.append(label,count);details.append(summary);
+      details.addEventListener("toggle",()=>{if(details.isConnected&&!query&&filter==="all"){if(details.open)expanded.add(name);else expanded.delete(name);}});
+      for(const l of lessons){
+        const done=state.completed[l.id]===true,selected=current()?.id===l.id,b=make("button","lesson"+(selected?" active":""));b.dataset.lessonId=l.id;if(selected)b.setAttribute("aria-current","true");b.setAttribute("aria-label",l.title+", "+l.kind+(done?", completed":""));
+        const symbol=make("span","lesson-symbol"+(done?" done":""),done?"✓":l.kind==="video"?"▷":"▤");symbol.setAttribute("aria-hidden","true");
+        const info=make("span","lesson-text",l.title);info.append(make("span","kind",l.kind==="pdf"?"PDF":"Video"));b.append(symbol,info);b.onclick=()=>select(course.lessons.indexOf(l));details.append(b);if(focused===l.id)requestAnimationFrame(()=>b.isConnected&&b.focus({preventScroll:true}));
+      }
+      host.append(details);
+    }
+    if(!visible)host.append(make("p","muted","No lessons match your search."));host.scrollTop=scroll;
+  }
+  function mount(files,mode){
+    const next=Core.buildCourse(files,mode);if(!next.lessons.length){showNotice("No supported video or PDF files found. Choose a folder containing lectures.",true);return;}
+    flush();unload();course=next;state=Core.cleanProgress(read("progress:"+course.key),new Set(course.lessons.map(l=>l.id)));active=-1;expanded.clear();
+    $("search").disabled=false;$("filter").disabled=false;$("search").value="";$("filter").value="all";
+    const saved=course.lessons.findIndex(l=>l.id===state.last);select(saved<0?0:saved,false);
+    if(next.skipped&&!storageFailed)showNotice(next.skipped+" unsupported or duplicate files were skipped.");
+  }
+  function select(index,autoplay=false){
+    if(!course||index<0||index>=course.lessons.length)return;
+    flush();unload();active=index;const l=current();state.last=l.id;expanded.add(l.section);save();clearNotice();lastWrite=0;
+    $("chapterLabel").textContent=l.section;$("lessonTitle").textContent=l.title;$("filePath").textContent=l.id;$("filePath").hidden=false;$("lessonControls").hidden=false;$("previous").disabled=index===0;$("next").disabled=index===course.lessons.length-1;$("openItem").hidden=false;
+    const stage=$("stage");stage.replaceChildren();
+    const file=l.file;objectUrl=URL.createObjectURL(l.kind==="pdf"&&file.type!=="application/pdf"?file.slice(0,file.size,"application/pdf"):file);
+    if(l.kind==="pdf"){
+      const frame=make("iframe");frame.title=l.title+" (PDF)";frame.src=objectUrl;stage.append(frame);
+    }else{
+      const v=make("video");video=v;v.controls=true;v.playsInline=true;v.preload="metadata";v.setAttribute("aria-label",l.title);v.src=objectUrl;v.defaultPlaybackRate=prefs.speed;v.playbackRate=prefs.speed;
+      let autoArmed=true;v.addEventListener("loadedmetadata",()=>{
+        if(video!==v)return;const p=state.positions[l.id];
+        if(prefs.resume&&Number.isFinite(p)&&p>0&&p<v.duration-1)v.currentTime=p;
+        v.playbackRate=prefs.speed;
+      });
+      v.addEventListener("timeupdate",()=>{
+        if(video!==v)return;
+        const near=Core.qualifies(v.duration,v.currentTime,prefs.threshold);
+        if(!near)autoArmed=true;
+        if(!v.paused&&!v.seeking&&near&&autoArmed){autoArmed=false;setComplete(l.id,true);}
+        if(Date.now()-lastWrite>3000){lastWrite=Date.now();capture();save();}
+      });
+      v.addEventListener("pause",()=>{if(video===v)flush();});
+      v.addEventListener("seeked",()=>{if(video===v)flush();});
+      v.addEventListener("ended",()=>{if(video!==v)return;state.positions[l.id]=0;setComplete(l.id,true);save();if(prefs.autoNext&&course.lessons[active+1]?.kind==="video")select(active+1,true);});
+      v.addEventListener("error",()=>{if(video===v)showNotice("This video cannot be played by your browser. Try a browser-compatible MP4 (H.264/AAC) or WebM, or open the file in another player.",true);});
+      stage.append(v);
+      if(autoplay)v.play().catch(()=>{if(video===v)showNotice("Automatic playback was blocked. Press Play to continue.");});
+    }
+    refresh();
+  }
+  function openPicker(id){const input=$(id);input.value="";input.click();}
+  $("openFolder").onclick=$("welcomeFolder").onclick=()=>openPicker("folderInput");
+  $("openFiles").onclick=()=>openPicker("filesInput");
+  $("folderInput").onchange=e=>mount(e.target.files,"folder");
+  $("filesInput").onchange=e=>mount(e.target.files,"files");
+  $("search").oninput=renderSections;$("filter").onchange=renderSections;
+  $("previous").onclick=()=>select(active-1);$("next").onclick=()=>select(active+1);
+  $("markComplete").onclick=()=>{const l=current();if(l)setComplete(l.id,state.completed[l.id]!==true);};
+  $("openItem").onclick=()=>{const l=current();if(!l||!objectUrl)return;const a=make("a");a.href=objectUrl;a.target="_blank";a.rel="noopener";a.click();};
+  function changePrefs(){prefs=Core.cleanSettings({threshold:Number($("threshold").value),autoNext:$("autoNext").checked,resume:$("resume").checked,speed:Number($("speed").value),theme:$("theme").value});applyTheme();if(video){video.defaultPlaybackRate=prefs.speed;video.playbackRate=prefs.speed;}write("settings",prefs);fillSettings();}
+  function fillSettings(){
+    $("threshold").value=prefs.threshold;$("autoNext").checked=prefs.autoNext;$("resume").checked=prefs.resume;$("speed").value=prefs.speed;$("theme").value=prefs.theme;
+    $("titleInput").disabled=!course;$("titleInput").value=course?(state.title||course.name):"";
+    for(const id of ["exportBackup","importBackup","resetProgress"])$(id).disabled=!course;
+  }
+  $("settings").onclick=()=>{fillSettings();$("settingsDialog").showModal();};
+  $("closeSettings").onclick=()=>$("settingsDialog").close();
+  for(const id of ["threshold","autoNext","resume","speed","theme"])$(id).onchange=changePrefs;
+  $("titleInput").onchange=()=>{if(!course)return;state.title=$("titleInput").value.trim().slice(0,120);save();refresh();};
+  $("exportBackup").onclick=()=>{if(!course)return;flush();const url=URL.createObjectURL(new Blob([JSON.stringify(Core.backup(course,state),null,2)],{type:"application/json"}));const a=make("a");a.href=url;a.download="open-course-progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  $("importBackup").onclick=()=>openPicker("backupInput");
+  $("backupInput").onchange=async e=>{const file=e.target.files[0],selectedCourse=course;if(!file||!course)return;try{if(file.size>8e6)throw new Error("Backup exceeds 8 MB.");const next=Core.readBackup(JSON.parse(await file.text()),selectedCourse);if(course!==selectedCourse)return;if(!confirm("Replace the current course progress with this backup?"))return;unload();state=next;active=-1;save();const saved=course.lessons.findIndex(l=>l.id===state.last);select(saved<0?0:saved);fillSettings();$("settingsDialog").close();if(!storageFailed)showNotice("Progress backup restored.");}catch(err){alert(err.message||"Could not read backup.");}};
+  $("resetProgress").onclick=()=>{if(!course||!confirm("Clear completion and resume positions for this course? This cannot be undone without a backup."))return;const idx=active;unload();state=Core.cleanProgress({title:state.title},new Set(course.lessons.map(l=>l.id)));active=-1;save();select(Math.max(0,idx));fillSettings();};
+  systemTheme.addEventListener("change",applyTheme);applyTheme();clearNotice();
+  addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();});
+})();
+</script>
+</body>
+</html>

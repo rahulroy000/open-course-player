@@ -1,0 +1,15 @@
+# Never commit your personal course content or progress backups.
+*.mp4
+*.m4v
+*.webm
+*.ogv
+*.mov
+*.mkv
+*.avi
+*.pdf
+open-course-progress*.json
+courses/
+media/
+node_modules/
+.DS_Store
+Thumbs.db
