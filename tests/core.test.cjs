@@ -75,3 +75,49 @@ test("left and right arrows map to exact 10-second skips",()=>{
   assert.equal(Core.skipDelta("ArrowUp"),0);
   assert.equal(Core.skipDelta(" "),0);
 });
+
+const manifest = {title:"Custom order",sections:[
+  {title:"Start here",lessons:[
+    {title:"Final first",number:1,relPath:"02 Basics/10. final.mp4"},
+    {title:"Read notes",relPath:"01 Intro/notes.pdf"},
+    {title:"Missing",relPath:"unavailable.mp4"},
+    {title:"Duplicate",relPath:"02 Basics/10. final.mp4"}
+  ]},
+  {title:"Start here",lessons:[{title:"Start later",relPath:"02 Basics/2. start.mp4"}]}
+]};
+test("index order overrides folder sorting and keeps stable progress IDs",()=>{
+  const result=Core.applyIndex(course,manifest);
+  assert.equal(result.name,"Custom order");
+  assert.equal(result.key,course.key);
+  assert.deepEqual([...result.sections.keys()],["Start here","Start here (2)"]);
+  assert.deepEqual(result.lessons.map(l=>l.title),["1. Final first","Read notes","Start later"]);
+  assert.deepEqual(result.indexStats,{matched:3,missing:1,duplicates:1,unlisted:0});
+  assert.deepEqual(new Set(result.lessons.map(l=>l.id)),new Set(course.lessons.map(l=>l.id)));
+  const done=Core.cleanProgress({completed:{[course.lessons[0].id]:true}},new Set(result.lessons.map(l=>l.id)));
+  assert.equal(Core.stats(result.lessons,done).done,1);
+});
+test("unlisted files are retained and encoded/case-insensitive paths can match",()=>{
+  const result=Core.applyIndex(course,{sections:[{title:"One",lessons:[{relPath:"02%20basics/10.%20final.mp4"}]}]});
+  assert.deepEqual([...result.sections.keys()],["One","Other files"]);
+  assert.equal(result.lessons[0].id,"02 Basics/10. final.mp4");
+  assert.equal(result.indexStats.unlisted,2);
+});
+test("absolute, remote and traversal paths are rejected, and unmatched indexes fail safely",()=>{
+  for(const relPath of ["../a.mp4","/a.mp4","https://example.com/a.mp4","C:/a.mp4","a/../b.mp4"]){
+    assert.throws(()=>Core.cleanIndex({sections:[{lessons:[{relPath}]}]}),/No usable/);
+  }
+  assert.throws(()=>Core.applyIndex(course,{sections:[{lessons:[{relPath:"missing.mp4"}]}]}),/No index lesson paths/);
+});
+test("plain JSON and HTML manifest parsing never executes HTML scripts",async()=>{
+  const source=JSON.stringify(manifest);
+  const expected=Core.cleanIndex(manifest);
+  assert.deepEqual(await Core.parseIndex(source),expected);
+  assert.deepEqual(await Core.parseIndex('<script>throw new Error("must not run")</script><script type="application/json" id="courseData">'+source+'</script>'),expected);
+  await assert.rejects(Core.parseIndex('<p>No course data</p>'),/Unsupported HTML index/);
+});
+test("compressed course HTML is decoded without executing its scripts",async()=>{
+  const {gzipSync}=require("node:zlib");
+  const inner='<script id="courseData" type="application/json">'+JSON.stringify(manifest)+'</script>';
+  const encoded=gzipSync(inner).toString("base64");
+  assert.deepEqual(await Core.parseIndex('<script id="gzPayload">'+encoded+'</script>'),Core.cleanIndex(manifest));
+});
