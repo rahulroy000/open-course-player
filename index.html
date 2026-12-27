@@ -10,7 +10,7 @@
 :root[data-theme="light"]{color-scheme:light;--bg:#f4f7f8;--surface:#fff;--panel:#eaf0f2;--line:#d2dce1;--ink:#22313d;--muted:#566773;--accent:#167d6b;--accentText:#fff;--selected:#d8eee8;--danger:#9d3421;--stage:#111820}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font-size:14px}button,input,select{font:inherit}button{cursor:pointer;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 13px;line-height:1.2;font-weight:600}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{cursor:default;opacity:.45}button.primary{background:var(--accent);color:var(--accentText);border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input:not([type=checkbox]),select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}a{color:var(--accent)}.muted{color:var(--muted)}.hidden,[hidden]{display:none!important}
 .shell{min-height:100dvh;display:grid;grid-template-rows:auto 1fr}.header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--surface)}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:17px;letter-spacing:-.4px;white-space:nowrap}.brand-icon{height:33px;width:33px;background:var(--accent);color:var(--accentText);border-radius:10px;display:grid;place-items:center;font-size:18px}.header-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.layout{display:grid;grid-template-columns:338px minmax(0,1fr);min-height:0;height:calc(100dvh - 63px)}.sidebar{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}.course-info{padding:22px 18px 18px;border-bottom:1px solid var(--line)}.eyebrow{color:var(--muted);font-size:11px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase}.course-title{font-size:22px;line-height:1.25;margin:8px 0 6px;overflow-wrap:anywhere;letter-spacing:-.5px}.progress-line{display:flex;align-items:center;justify-content:space-between;margin:19px 0 7px;font-size:12px;color:var(--muted)}#percent{font-size:14px;font-weight:700;color:var(--accent)}.track{display:block;width:100%;height:7px;border-radius:10px;overflow:hidden;background:var(--line)}.track>span{display:block;width:0;height:100%;background:var(--accent);transition:width .2s}.filter-bar{display:flex;gap:8px;padding:14px 14px 10px}.filter-bar input{width:100%}.filter-bar select{width:108px;padding:8px 6px;font-size:12px}.sections{overflow:auto;flex:1;padding:0 10px 20px;scrollbar-width:thin;min-height:0}.chapter{margin:3px 0 6px}.chapter summary{cursor:pointer;padding:11px 8px;font-weight:650;list-style:none;display:flex;align-items:center;gap:8px;min-width:0}.chapter summary::-webkit-details-marker{display:none}.chapter summary::before{content:'›';font-size:20px;color:var(--muted);line-height:1}.chapter[open] summary::before{transform:rotate(90deg)}.chapter-name{flex:1;overflow-wrap:anywhere}.chapter-count{color:var(--muted);font-size:11px;white-space:nowrap}.lesson{display:flex;align-items:center;width:100%;gap:10px;text-align:left;background:transparent;border:1px solid transparent;padding:10px 8px;margin:2px 0;font-weight:500}.lesson.active{background:var(--selected);border-color:var(--accent)}.lesson-text{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}.kind{display:block;margin-top:4px;color:var(--muted);font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:.7px}.lesson-symbol{color:var(--muted);font-size:14px;width:20px;text-align:center;flex-shrink:0}.lesson-symbol.done{color:var(--accent);font-weight:800}.sidebar-note{padding:10px 17px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-.main{min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:26px 32px;gap:20px}.workspace-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.workspace-heading h1{font-size:clamp(20px,3vw,30px);margin:5px 0 0;line-height:1.2;letter-spacing:-.8px;overflow-wrap:anywhere}.status-chip{color:var(--accent);white-space:nowrap;font-weight:600}.stage{background:var(--stage);border:1px solid var(--line);border-radius:var(--radius);min-height:260px;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.stage video,.stage iframe{border:0;width:100%;height:100%;min-height:260px;object-fit:contain;display:block;position:absolute;inset:0}.stage iframe{background:white}.welcome{max-width:500px;text-align:center;padding:38px 24px;color:#eaf3f7}.play-icon{width:68px;height:68px;display:grid;place-items:center;background:#203a3c;color:#77e1cb;border-radius:20px;margin:0 auto 20px;font-size:27px}.welcome h2{font-size:26px;letter-spacing:-.5px;margin:0 0 12px}.welcome p{font-size:14px;color:#a5b5c6;line-height:1.6;margin:0 0 22px}.welcome small{display:block;margin-top:18px;color:#a5b5c6}.lesson-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.control-group{display:flex;gap:8px;flex-wrap:wrap}.complete[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}.notice{border:1px solid var(--line);border-radius:8px;padding:10px 13px;color:var(--muted);line-height:1.45}.notice.error{color:var(--danger)}.file-path{font-size:12px;overflow-wrap:anywhere;line-height:1.5}.dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);width:min(490px,calc(100% - 28px));padding:23px;max-height:90dvh;overflow:auto}.dialog::backdrop{background:rgba(0,0,0,.65)}.dialog h2{margin:0 0 16px;font-size:22px}.settings-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.settings-row label{font-weight:600}.settings-row small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}.settings-row input[type=number]{width:84px}.settings-row input[type=text]{width:150px}.settings-actions{margin-top:20px;display:flex;justify-content:flex-end;gap:8px}.data-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.dialog h3{margin:20px 0 6px;font-size:15px}.danger{color:var(--danger)}
+.main{min-width:0;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:26px 32px;gap:20px}.workspace-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.workspace-heading h1{font-size:clamp(20px,3vw,30px);margin:5px 0 0;line-height:1.2;letter-spacing:-.8px;overflow-wrap:anywhere}.status-chip{color:var(--accent);white-space:nowrap;font-weight:600}.stage{background:var(--stage);border:1px solid var(--line);border-radius:var(--radius);min-height:260px;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.stage video,.stage iframe{border:0;width:100%;height:100%;min-height:260px;object-fit:contain;display:block;position:absolute;inset:0}.stage iframe{background:white}.welcome{max-width:500px;text-align:center;padding:38px 24px;color:#eaf3f7}.play-icon{width:68px;height:68px;display:grid;place-items:center;background:#203a3c;color:#77e1cb;border-radius:20px;margin:0 auto 20px;font-size:27px}.welcome h2{font-size:26px;letter-spacing:-.5px;margin:0 0 12px}.welcome p{font-size:14px;color:#a5b5c6;line-height:1.6;margin:0 0 22px}.welcome small{display:block;margin-top:18px;color:#a5b5c6}.lesson-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.control-group{display:flex;gap:8px;flex-wrap:wrap}.seek-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.seek-controls button{min-width:70px;font-variant-numeric:tabular-nums}.seek-hint{color:var(--muted);font-size:11px;white-space:nowrap}.complete[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}.notice{border:1px solid var(--line);border-radius:8px;padding:10px 13px;color:var(--muted);line-height:1.45}.notice.error{color:var(--danger)}.file-path{font-size:12px;overflow-wrap:anywhere;line-height:1.5}.dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);width:min(490px,calc(100% - 28px));padding:23px;max-height:90dvh;overflow:auto}.dialog::backdrop{background:rgba(0,0,0,.65)}.dialog h2{margin:0 0 16px;font-size:22px}.settings-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.settings-row label{font-weight:600}.settings-row small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.35}.settings-row input[type=number]{width:84px}.settings-row input[type=text]{width:150px}.settings-actions{margin-top:20px;display:flex;justify-content:flex-end;gap:8px}.data-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.dialog h3{margin:20px 0 6px;font-size:15px}.danger{color:var(--danger)}
 @media(max-width:800px){.header{padding:11px 13px;align-items:flex-start}.brand{font-size:15px}.brand-icon{width:29px;height:29px}.header-actions button{padding:8px 9px;font-size:12px}.layout{display:flex;flex-direction:column;height:auto}.main{order:-1;padding:18px 14px;gap:12px;overflow:visible}.stage{min-height:220px;aspect-ratio:16/9;flex:none}.stage video,.stage iframe{min-height:0}.sidebar{border-right:0;border-top:1px solid var(--line);max-height:65dvh}.course-info{padding:16px}.course-title{font-size:18px}.progress-line{margin-top:10px}.workspace-heading{align-items:flex-start}.status-chip{font-size:11px}.welcome h2{font-size:19px}.welcome{padding:16px}.welcome .play-icon{display:none}.welcome p{font-size:12px;margin-bottom:12px}.welcome small{display:none}.lesson-controls button{font-size:12px}.header-actions{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -41,7 +41,7 @@
   <div id="stage" class="stage">
     <div class="welcome"><div class="play-icon" aria-hidden="true">▷</div><h2>Make your own course.</h2><p>Choose a folder of lectures and notes. Subfolders become chapters, and your progress stays on this device.</p><button class="primary" id="welcomeFolder">Choose course folder</button><small>Works offline, without an account or installation.</small></div>
   </div>
-  <div class="lesson-controls" id="lessonControls" hidden><div class="control-group"><button id="previous">← Previous</button><button id="next">Next →</button><button id="openItem" hidden>Open file</button></div><button id="markComplete" class="complete" aria-pressed="false">Mark complete</button></div>
+  <div class="lesson-controls" id="lessonControls" hidden><div class="control-group"><button id="previous">Previous lesson</button><button id="next">Next lesson</button><button id="openItem" hidden>Open file</button></div><div class="seek-controls" id="seekControls" role="group" aria-label="Video skip controls" hidden><button id="skipBack" type="button" title="Back 10 seconds (Left arrow)" aria-label="Back 10 seconds" aria-keyshortcuts="ArrowLeft" disabled>↶ 10s</button><button id="skipForward" type="button" title="Forward 10 seconds (Right arrow)" aria-label="Forward 10 seconds" aria-keyshortcuts="ArrowRight" disabled>10s ↷</button><span class="seek-hint" aria-hidden="true">← / → keys</span></div><button id="markComplete" class="complete" aria-pressed="false">Mark complete</button></div>
   <div id="filePath" class="muted file-path" hidden></div>
   <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
 </main>
@@ -104,10 +104,15 @@ const Core = (() => {
   function qualifies(duration,time,threshold) {
     return threshold>0&&Number.isFinite(duration)&&duration>0&&Number.isFinite(time)&&time>0&&time<=duration&&duration-time<=threshold;
   }
+  function seekTarget(duration,time,delta) {
+    if(!Number.isFinite(duration)||duration<=0||!Number.isFinite(time)||!Number.isFinite(delta))return null;
+    return Math.max(0,Math.min(duration,time+delta));
+  }
+  function skipDelta(key) { return key==="ArrowLeft"?-10:key==="ArrowRight"?10:0; }
   function stats(lessons,state) { const total=lessons.length,done=lessons.reduce((n,l)=>n+(state.completed[l.id]===true?1:0),0);return {total,done,percent:total?Math.round(done/total*100):0}; }
   function backup(course,state){return {app:"OpenCourse Player",version:1,courseKey:course.key,courseName:state.title||course.name,progress:state};}
   function readBackup(x,course){if(!isRecord(x)||x.app!=="OpenCourse Player"||x.version!==1||x.courseKey!==course.key||!isRecord(x.progress))throw new Error("This is not a matching OpenCourse Player backup.");return cleanProgress(x.progress,new Set(course.lessons.map(l=>l.id)));}
-  return {defaults,cleanSettings,fileKind,buildCourse,cleanProgress,qualifies,stats,backup,readBackup};
+  return {defaults,cleanSettings,fileKind,buildCourse,cleanProgress,qualifies,seekTarget,skipDelta,stats,backup,readBackup};
 })();
 </script>
 <script>
@@ -127,7 +132,18 @@ const Core = (() => {
   function current(){return course?.lessons[active];}
   function capture(){const l=current();if(video&&l&&Number.isFinite(video.duration)&&Number.isFinite(video.currentTime)&&!video.ended){state.positions[l.id]=video.currentTime;}}
   function flush(){capture();save();}
-  function unload(){if(video){video.pause();video=null;}if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}}
+  function syncSeekControls(){
+    $("seekControls").hidden=!video;
+    const ready=!!video&&!video.error&&Core.seekTarget(video.duration,video.currentTime,0)!==null;
+    $("skipBack").disabled=$("skipForward").disabled=!ready;
+  }
+  function seekVideo(delta){
+    if(!video||video.error)return false;
+    const target=Core.seekTarget(video.duration,video.currentTime,delta);
+    if(target===null)return false;
+    try{video.currentTime=target;return true;}catch{return false;}
+  }
+  function unload(){if(video){video.pause();video=null;}syncSeekControls();if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}}
   function setComplete(id,done){if(!state||(state.completed[id]===true)===done)return;if(done)state.completed[id]=true;else delete state.completed[id];save();refresh();}
   function refresh(){
     if(!course)return;const sc=Core.stats(course.lessons,state);
@@ -176,8 +192,10 @@ const Core = (() => {
       let autoArmed=true;v.addEventListener("loadedmetadata",()=>{
         if(video!==v)return;const p=state.positions[l.id];
         if(prefs.resume&&Number.isFinite(p)&&p>0&&p<v.duration-1)v.currentTime=p;
-        v.playbackRate=prefs.speed;
+        v.playbackRate=prefs.speed;syncSeekControls();
       });
+      v.addEventListener("durationchange",()=>{if(video===v)syncSeekControls();});
+      v.addEventListener("emptied",()=>{if(video===v)syncSeekControls();});
       v.addEventListener("timeupdate",()=>{
         if(video!==v)return;
         const near=Core.qualifies(v.duration,v.currentTime,prefs.threshold);
@@ -188,8 +206,8 @@ const Core = (() => {
       v.addEventListener("pause",()=>{if(video===v)flush();});
       v.addEventListener("seeked",()=>{if(video===v)flush();});
       v.addEventListener("ended",()=>{if(video!==v)return;state.positions[l.id]=0;setComplete(l.id,true);save();if(prefs.autoNext&&course.lessons[active+1]?.kind==="video")select(active+1,true);});
-      v.addEventListener("error",()=>{if(video===v)showNotice("This video cannot be played by your browser. Try a browser-compatible MP4 (H.264/AAC) or WebM, or open the file in another player.",true);});
-      stage.append(v);
+      v.addEventListener("error",()=>{if(video===v){syncSeekControls();showNotice("This video cannot be played by your browser. Try a browser-compatible MP4 (H.264/AAC) or WebM, or open the file in another player.",true);}});
+      stage.append(v);syncSeekControls();
       if(autoplay)v.play().catch(()=>{if(video===v)showNotice("Automatic playback was blocked. Press Play to continue.");});
     }
     refresh();
@@ -201,6 +219,14 @@ const Core = (() => {
   $("filesInput").onchange=e=>mount(e.target.files,"files");
   $("search").oninput=renderSections;$("filter").onchange=renderSections;
   $("previous").onclick=()=>select(active-1);$("next").onclick=()=>select(active+1);
+  $("skipBack").onclick=()=>seekVideo(-10);$("skipForward").onclick=()=>seekVideo(10);
+  document.addEventListener("keydown",e=>{
+    const delta=Core.skipDelta(e.key);
+    if(!delta||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.isComposing||$("settingsDialog").open)return;
+    const target=e.target;
+    if(target instanceof Element&&(target.isContentEditable||target.closest("input,textarea,select,[role='textbox'],[role='slider']")))return;
+    if(seekVideo(delta)){e.preventDefault();e.stopPropagation();}
+  },true);
   $("markComplete").onclick=()=>{const l=current();if(l)setComplete(l.id,state.completed[l.id]!==true);};
   $("openItem").onclick=()=>{const l=current();if(!l||!objectUrl)return;const a=make("a");a.href=objectUrl;a.target="_blank";a.rel="noopener";a.click();};
   function changePrefs(){prefs=Core.cleanSettings({threshold:Number($("threshold").value),autoNext:$("autoNext").checked,resume:$("resume").checked,speed:Number($("speed").value),theme:$("theme").value});applyTheme();if(video){video.defaultPlaybackRate=prefs.speed;video.playbackRate=prefs.speed;}write("settings",prefs);fillSettings();}

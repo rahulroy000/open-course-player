@@ -27,6 +27,7 @@ Prefer **Open files** if you want to select several individual files instead of 
 
 - Recursive folder import with a chapter sidebar, searchable lesson names, and completed/pending filters.
 - Native browser video player and embedded PDF viewer.
+- Skip backward or forward 10 seconds with player buttons or the Left/Right arrow keys. Shortcuts are inactive while typing, adjusting form inputs, or using PDFs.
 - Automatic completion with **10 seconds remaining** by default, configurable from 0 to 300 seconds. 0 means only at the end. PDFs can be completed manually.
 - Per-lesson completion, chapter counters, a course progress bar, and manual mark/unmark.
 - Playback position and last lesson remembered locally; optionally auto-play the next video.
