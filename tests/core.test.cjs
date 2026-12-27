@@ -59,3 +59,19 @@ test("UI script syntax parses",()=>{
   assert.equal(scripts.length,2);
   for(const s of scripts)assert.doesNotThrow(()=>new Function(s));
 });
+
+test("10-second seeking is clamped at both ends and rejects invalid metadata",()=>{
+  assert.equal(Core.seekTarget(120,50,10),60);
+  assert.equal(Core.seekTarget(120,50,-10),40);
+  assert.equal(Core.seekTarget(120,3,-10),0);
+  assert.equal(Core.seekTarget(120,115,10),120);
+  assert.equal(Core.seekTarget(NaN,0,10),null);
+  assert.equal(Core.seekTarget(Infinity,20,10),null);
+  assert.equal(Core.seekTarget(120,50,NaN),null);
+});
+test("left and right arrows map to exact 10-second skips",()=>{
+  assert.equal(Core.skipDelta("ArrowLeft"),-10);
+  assert.equal(Core.skipDelta("ArrowRight"),10);
+  assert.equal(Core.skipDelta("ArrowUp"),0);
+  assert.equal(Core.skipDelta(" "),0);
+});
