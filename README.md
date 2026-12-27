@@ -23,9 +23,42 @@ My course/
 
 Prefer **Open files** if you want to select several individual files instead of a folder.
 
+## Follow your existing course index
+
+If you already have an HTML lecture index, the player can follow its original chapter and lesson sequence instead of sorting files alphabetically.
+
+1. Open the player and select the **course root folder** containing your videos and PDFs.
+2. If the folder has a compatible `index.html` at its root, it is recognized automatically. Otherwise, select **Import index** and choose your existing HTML or JSON index.
+3. The sidebar follows your index order, including titles and chapter names. **Up next** shows the following lesson; Previous/Next and Auto-play use this sequence.
+4. Any files not listed in the index appear in **Other files**. The index status shows unavailable entries and duplicates. Use **Use folder order** to switch back without losing completion history.
+
+You can also import the index before choosing the folder. The index is remembered for this course in the same browser, when local storage is available. The original HTML is read as data, not executed, and the media stays on your device.
+
+### Supported index formats
+
+HTML files containing a JSON `<script id="courseData" type="application/json">` block (including the gzip/base64 `gzPayload` variant) and JSON manifests in this simple format:
+
+```json
+{
+  "title": "My course",
+  "sections": [
+    {
+      "title": "Introduction",
+      "lessons": [
+        {"number": 1, "title": "Welcome", "relPath": "01 Introduction/01 Welcome.mp4"},
+        {"number": 2, "title": "Notes", "relPath": "01 Introduction/02 Notes.pdf"}
+      ]
+    }
+  ]
+}
+```
+
+Paths must be relative to the selected course root. The array order determines chapter and lesson order. Arbitrary HTML pages without structured course data are not supported; convert them to the JSON format above. Only supported local media are included in the progress total, and no referenced URLs are fetched. Progress backups contain progress, not the index; keep a copy of your index for other devices.
+
 ## Features
 
 - Recursive folder import with a chapter sidebar, searchable lesson names, and completed/pending filters.
+- Existing HTML/JSON course index import, exact lesson ordering, and an up-next preview.
 - Native browser video player and embedded PDF viewer.
 - Skip backward or forward 10 seconds with player buttons or the Left/Right arrow keys. Shortcuts are inactive while typing, adjusting form inputs, or using PDFs.
 - Automatic completion with **10 seconds remaining** by default, configurable from 0 to 300 seconds. 0 means only at the end. PDFs can be completed manually.
